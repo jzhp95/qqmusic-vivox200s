@@ -38,7 +38,7 @@ classify_screen() {
     let cExitBtn = rgb(350, 1680)  // Red "点击立即浏览/点击继续浏览" button on exit popup
     let cTopLeftX = rgb(80, 200)   // White X at top-left of in-app WebView ad
     let cDialogTop = rgb(630, 1750) // White top of system "QQ音乐想要打开..." dialog
-    if cExitBtn.0 > 220 && cExitBtn.1 < 100 && cExitBtn.2 < 100 { print("EXIT_CONFIRM") }
+    if cExitBtn.0 > 200 && cExitBtn.1 < 130 && cExitBtn.2 < 130 { print("EXIT_CONFIRM") }
     else if (cTopBar.0 < 30 && cTopBar.1 < 30 && cTopBar.2 < 30) || isOrange(cAdOrange) { print("AD_SCREEN") }
     else if isOrange(c5s) { print("BROWSE_5S") }
     else if isOrange(cNext) { print("WATCH_NEXT") }
