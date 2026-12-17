@@ -35,9 +35,11 @@ classify_screen() {
     let cVideo = rgb(1060, 1950)   // 看视频 button on main Gold Coin Center
     let cTopBar = rgb(630, 180)    // Dark black top bar of full-screen ad
     let cAdOrange = rgb(630, 450)  // Orange background of China Unicom full-screen ad
+    let cExitBtn = rgb(350, 1680)  // Red "点击立即浏览/点击继续浏览" button on exit popup
     let cTopLeftX = rgb(80, 200)   // White X at top-left of in-app WebView ad
     let cDialogTop = rgb(630, 1750) // White top of system "QQ音乐想要打开..." dialog
-    if (cTopBar.0 < 30 && cTopBar.1 < 30 && cTopBar.2 < 30) || isOrange(cAdOrange) { print("AD_SCREEN") }
+    if cExitBtn.0 > 220 && cExitBtn.1 < 100 && cExitBtn.2 < 100 { print("EXIT_CONFIRM") }
+    else if (cTopBar.0 < 30 && cTopBar.1 < 30 && cTopBar.2 < 30) || isOrange(cAdOrange) { print("AD_SCREEN") }
     else if isOrange(c5s) { print("BROWSE_5S") }
     else if isOrange(cNext) { print("WATCH_NEXT") }
     else if isOrange(cVideo) { print("MAIN_VIDEO") }
@@ -71,6 +73,14 @@ while [ "$videos_done" -lt "$MAX_VIDEOS" ]; do
             videos_done=$((videos_done + 1))
             $ADB -s "$DEV" shell input tap 1060 1950
             sleep 3
+            ;;
+        EXIT_CONFIRM)
+            $ADB -s "$DEV" shell input tap 630 1680
+            sleep 8
+            $ADB -s "$DEV" shell monkey -p com.tencent.qqmusic -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+            sleep 1
+            $ADB -s "$DEV" shell input tap 1150 335
+            sleep 1
             ;;
         AD_SCREEN)
             # Tap ad CTA (bottom area), wait 16s, return to QQ Music, close ad (1150, 335)
