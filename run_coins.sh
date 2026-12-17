@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ADB="${ADB:-/Users/xusong/Library/Android/sdk/platform-tools/adb}"
+ADB="${ADB:-$(command -v adb || echo /Users/xusong/Library/Android/sdk/platform-tools/adb)}"
 DEV="${1:-$($ADB devices | awk 'NR>1 && $2=="device" {print $1; exit}')}"
 TMP_PNG="/tmp/qqm_loop_state.png"
 
