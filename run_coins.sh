@@ -34,12 +34,13 @@ classify_screen() {
     let cNext = rgb(415, 1595)     // 观看下一条 button (left edge, outside text)
     let cVideo = rgb(1060, 1950)   // 看视频 button on main Gold Coin Center
     let cTopBar = rgb(630, 180)    // Dark black top bar of full-screen ad
+    let cAdOrange = rgb(630, 450)  // Orange background of China Unicom full-screen ad
     let cTopLeftX = rgb(80, 200)   // White X at top-left of in-app WebView ad
     let cDialogTop = rgb(630, 1750) // White top of system "QQ音乐想要打开..." dialog
-    if isOrange(c5s) { print("BROWSE_5S") }
+    if (cTopBar.0 < 30 && cTopBar.1 < 30 && cTopBar.2 < 30) || isOrange(cAdOrange) { print("AD_SCREEN") }
+    else if isOrange(c5s) { print("BROWSE_5S") }
     else if isOrange(cNext) { print("WATCH_NEXT") }
     else if isOrange(cVideo) { print("MAIN_VIDEO") }
-    else if cTopBar.0 < 30 && cTopBar.1 < 30 && cTopBar.2 < 30 { print("AD_SCREEN") }
     else if cTopLeftX.0 > 220 && cTopLeftX.1 > 220 && cTopLeftX.2 > 220 { print("INAPP_AD") }
     else if cDialogTop.0 > 235 && cDialogTop.1 > 235 && cDialogTop.2 > 235 { print("OPEN_APP_DIALOG") }
     else { print("UNKNOWN") }
@@ -64,12 +65,12 @@ while [ "$videos_done" -lt "$MAX_VIDEOS" ]; do
         WATCH_NEXT)
             videos_done=$((videos_done + 1))
             $ADB -s "$DEV" shell input tap 630 1595
-            sleep 32
+            sleep 3
             ;;
         MAIN_VIDEO)
             videos_done=$((videos_done + 1))
             $ADB -s "$DEV" shell input tap 1060 1950
-            sleep 32
+            sleep 3
             ;;
         AD_SCREEN)
             # Tap ad CTA (bottom area), wait 16s, return to QQ Music, close ad (1150, 335)
